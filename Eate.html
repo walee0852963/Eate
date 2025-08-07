@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>أكلتك النهاردة</title>
+  <style>
+    body {
+      font-family: 'Tahoma', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #fdfaf6;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      text-align: center;
+    }
+    header {
+      margin-top: 30px;
+    }
+    h1 {
+      color: #d35400;
+      font-size: 2.5rem;
+    }
+    p {
+      color: #555;
+    }
+    button {
+      background-color: #e67e22;
+      color: white;
+      border: none;
+      padding: 15px 30px;
+      font-size: 1.2rem;
+      cursor: pointer;
+      border-radius: 8px;
+      margin: 20px;
+      transition: background-color 0.3s ease;
+    }
+    button:hover {
+      background-color: #cf711f;
+    }
+    .meal-display {
+      opacity: 0;
+      transform: scale(0.95);
+      transition: all 0.5s ease;
+      max-width: 500px;
+    }
+    .meal-display.show {
+      opacity: 1;
+      transform: scale(1);
+    }
+    img {
+      max-width: 100%;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+    .meal-title {
+      font-size: 1.8rem;
+      color: #2c3e50;
+      margin-top: 10px;
+    }
+    .meal-desc, .meal-trivia {
+      font-size: 1rem;
+      color: #444;
+      margin: 5px 0;
+    }
+    footer {
+      margin-top: 50px;
+      color: #888;
+    }
+    footer i {
+      margin: 0 10px;
+      font-size: 1.2rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>أكلتك النهاردة</h1>
+    <p>مش عارف تاكل إيه؟ إحنا هنقترحلك!</p>
+  </header>
+
+  <button onclick="getMeal()">اختارلي أكلة</button>
+
+  <div class="meal-display" id="meal">
+    <img id="meal-image" src="" alt="صورة الأكلة">
+    <h2 class="meal-title" id="meal-title"></h2>
+    <p class="meal-desc" id="meal-desc"></p>
+    <p class="meal-trivia" id="meal-trivia"></p>
+  </div>
+
+  <footer>
+    <p>
+      تواصل معنا:
+      <i>📱 WhatsApp</i> | <i>📷 Instagram</i>
+    </p>
+  </footer>
+
+  <script>
+    const meals = [
+      {
+        title: "كشري مصري",
+        image: "https://upload.wikimedia.org/wikipedia/commons/0/01/Koshary.jpg",
+        desc: "أكلة مصرية شهيرة مكونة من عدس، مكرونة، أرز وبصل مقلي.",
+        trivia: "الكشري يعتبر وجبة الفقراء في مصر لكنه محبوب من الجميع!",
+        bgColor: "#fef9f3"
+      },
+      {
+        title: "بيتزا مارغريتا",
+        image: "https://upload.wikimedia.org/wikipedia/commons/d/d3/Supreme_pizza.jpg",
+        desc: "بيتزا إيطالية بسيطة مكونة من جبنة، صوص طماطم وريحان.",
+        trivia: "سُميت على اسم الملكة مارجريتا الإيطالية!",
+        bgColor: "#fff3f3"
+      },
+      {
+        title: "سوشي ياباني",
+        image: "https://upload.wikimedia.org/wikipedia/commons/6/60/Sushi_platter.jpg",
+        desc: "قطع أرز مغطاة بأسماك نيئة أو ملفوفة بالأعشاب البحرية.",
+        trivia: "السوشي يُأكل عادة في المناسبات الخاصة في اليابان.",
+        bgColor: "#f3faff"
+      },
+      {
+        title: "شاورما دجاج",
+        image: "https://upload.wikimedia.org/wikipedia/commons/8/84/Chicken_Shawarma_Wrap.jpg",
+        desc: "لفائف لذيذة من الدجاج المتبل مع الطحينة أو الثومية.",
+        trivia: "الشاورما أصلها من المطبخ العثماني!",
+        bgColor: "#fff8ec"
+      }
+    ];
+
+    function getMeal() {
+      const meal = meals[Math.floor(Math.random() * meals.length)];
+      document.body.style.background = meal.bgColor;
+
+      document.getElementById("meal-title").innerText = meal.title;
+      document.getElementById("meal-image").src = meal.image;
+      document.getElementById("meal-desc").innerText = meal.desc;
+      document.getElementById("meal-trivia").innerText = meal.trivia;
+
+      const mealDiv = document.getElementById("meal");
+      mealDiv.classList.remove("show");
+      void mealDiv.offsetWidth; // restart animation
+      mealDiv.classList.add("show");
+    }
+  </script>
+</body>
+</html>
